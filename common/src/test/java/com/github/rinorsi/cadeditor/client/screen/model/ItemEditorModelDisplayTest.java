@@ -21,11 +21,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.component.WrittenBookContent;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -80,6 +82,26 @@ class ItemEditorModelDisplayTest {
     }
 
     @Test
+    void changingCountPreservesExistingMaxStackSizeComponent() {
+        var stack = new ItemStack(Items.STICK);
+        stack.set(DataComponents.MAX_STACK_SIZE, 16);
+        var model = createEditor(stack);
+        var general = model.getCategories().stream()
+                .filter(ItemGeneralCategoryModel.class::isInstance).findFirst().orElseThrow();
+        ((IntegerEntryModel) general.getEntries().get(1)).setValue(2);
+
+        model.apply();
+        model.getContext().update();
+
+        assertEquals(16, model.getContext().getItemStack().get(DataComponents.MAX_STACK_SIZE));
+        var components = model.getContext().getTag().getCompound("components");
+        assertTrue(components.contains("minecraft:max_stack_size"));
+        var decoded = ItemStack.parseOptional(REGISTRY_ACCESS, model.getContext().getTag());
+        assertEquals(2, decoded.getCount());
+        assertEquals(16, decoded.get(DataComponents.MAX_STACK_SIZE));
+    }
+
+    @Test
     void defaultItemNameIsNotSavedAsAnOverride() {
         for (var item : List.of(Items.STICK, Items.DIAMOND_SWORD)) {
             var model = createEditor(new ItemStack(item));
@@ -88,6 +110,25 @@ class ItemEditorModelDisplayTest {
                 assertNoItemNameOverride(model);
             }
         }
+    }
+
+    @Test
+    void itemNameUsesTheCurrentDynamicDisplayName() {
+        var stack = new ItemStack(Items.WRITTEN_BOOK);
+        stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
+                new WrittenBookContent(Filterable.passThrough("Dynamic title"), "Author", 0, List.of(), true));
+        Component dynamicName = stack.getItem().getName(stack);
+        assertNotEquals(Component.translatable(stack.getDescriptionId()).getString(), dynamicName.getString());
+
+        var model = createEditor(stack);
+        var itemName = (TextEntryModel) displayCategory(model).getEntries().getFirst();
+        assertEquals(dynamicName.getString(), itemName.getValue().getString());
+
+        model.apply();
+        model.getContext().update();
+
+        assertNull(model.getContext().getItemStack().get(DataComponents.ITEM_NAME));
+        assertFalse(model.getContext().getTag().getCompound("components").contains("minecraft:item_name"));
     }
 
     @Test

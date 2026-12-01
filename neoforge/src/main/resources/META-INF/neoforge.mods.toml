@@ -1,14 +1,14 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "MIT"
-issueTrackerURL = ""
+issueTrackerURL = "https://github.com/XM666-Dev/CAD-Editor-Unified/issues"
 logoFile = "logo.png"
 
 [[mods]]
 modId = "cadeditor"
 version = "${file.jarVersion}"
-displayName = "CAD Editor"
-displayURL = "https://legacy.curseforge.com/minecraft/mc-mods/cad-editor"
+displayName = "CAD Editor Plus"
+displayURL = ""
 credits = "Rework based on IBE Editor by Skye (MIT); thanks to the original author and contributors."
 authors = "skyecodes(original author) Rinorsi(rework)"
 description = "Component And Data Editor — a visual, data-component–based editor for items, blocks, and entities. See first, then edit."

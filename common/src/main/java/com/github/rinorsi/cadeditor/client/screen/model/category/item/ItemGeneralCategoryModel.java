@@ -136,16 +136,12 @@ public class ItemGeneralCategoryModel extends ItemEditorCategoryModel {
         ItemStack stack = getParent().getContext().getItemStack();
         int sanitized = Math.clamp(value, 1, Item.ABSOLUTE_MAX_STACK_SIZE);
         int defaultMax = stack.getItem().getDefaultMaxStackSize();
-        Integer override = stack.get(DataComponents.MAX_STACK_SIZE);
         int currentMax = stack.getMaxStackSize();
         if (sanitized > currentMax) {
             int newMax = Math.max(sanitized, defaultMax);
             newMax = Math.min(newMax, Item.ABSOLUTE_MAX_STACK_SIZE);
             stack.set(DataComponents.MAX_STACK_SIZE, newMax);
             currentMax = newMax;
-        } else if (override != null && sanitized <= defaultMax) {
-            stack.remove(DataComponents.MAX_STACK_SIZE);
-            currentMax = stack.getMaxStackSize();
         }
         stack.setCount(Math.min(sanitized, currentMax));
     }

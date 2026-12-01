@@ -92,18 +92,18 @@ public class ItemDisplayCategoryModel extends ItemEditorCategoryModel {
     }
 
     private MutableComponent getItemNameOverride() {
-        Component component = getStack().get(DataComponents.ITEM_NAME);
+        ItemStack stack = getStack();
+        Component component = stack.get(DataComponents.ITEM_NAME);
         if (component != null) {
             return component.copy();
         }
-        return Component.translatable(getStack().getDescriptionId()).copy();
+        return stack.getItem().getName(stack).copy();
     }
 
     private void setItemNameOverride(MutableComponent value) {
         ItemStack stack = getStack();
         Component defaultComponent = new ItemStack(stack.getItem()).get(DataComponents.ITEM_NAME);
-        Component defaultName = defaultComponent != null ? defaultComponent
-                : Component.translatable(stack.getDescriptionId());
+        Component defaultName = defaultComponent != null ? defaultComponent : stack.getItem().getName(stack);
         if (isBlank(value) || value.getString().equals(defaultName.getString())) {
             if (defaultComponent != null) {
                 stack.set(DataComponents.ITEM_NAME, defaultComponent);
