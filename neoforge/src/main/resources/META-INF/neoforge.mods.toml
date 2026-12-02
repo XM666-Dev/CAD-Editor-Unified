@@ -7,7 +7,7 @@ logoFile = "logo.png"
 [[mods]]
 modId = "cadeditor"
 version = "${file.jarVersion}"
-displayName = "CAD Editor Plus"
+displayName = "CAD Editor Unified"
 displayURL = ""
 credits = "Rework based on IBE Editor by Skye (MIT); thanks to the original author and contributors."
 authors = "skyecodes(original author) Rinorsi(rework)"

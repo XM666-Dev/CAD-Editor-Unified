@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "cadeditor",
   "version": "${version}",
-  "name": "CAD Editor Plus",
+  "name": "CAD Editor Unified",
   "description": "A simple GUI mod to edit items, blocks, and entities in your world.",
   "license": "MIT",
   "icon": "logo.png",
